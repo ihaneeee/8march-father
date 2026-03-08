@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, Бабушка Тоня! 🌷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Caveat:wght@500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #f0e6ef;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === FLOATING PARTICLES === */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* === MAIN WRAPPER === */
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            text-align: center;
+            padding: 50px 0 30px;
+            animation: fadeSlideDown 1s ease-out;
+        }
+
+        .hero-flower {
+            font-size: 64px;
+            display: inline-block;
+            animation: gentleBounce 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(244, 162, 97, 0.4));
+        }
+
+        .hero h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 42px;
+            font-weight: 700;
+            margin: 20px 0 8px;
+            background: linear-gradient(135deg, #f4a261, #e76f51, #f4a261);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .hero .subtitle {
+            font-size: 15px;
+            color: rgba(240, 230, 239, 0.7);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .hero .date-badge {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 18px;
+            border: 1px solid rgba(244, 162, 97, 0.4);
+            border-radius: 20px;
+            font-size: 13px;
+            color: #f4a261;
+            backdrop-filter: blur(10px);
+            background: rgba(244, 162, 97, 0.08);
+        }
+
+        /* === CARDS === */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px 22px;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            border-color: rgba(244, 162, 97, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 14px;
+            display: inline-block;
+            animation: gentleBounce 4s ease-in-out infinite;
+        }
+
+        .card h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
+            color: #f4a261;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.75;
+            color: rgba(240, 230, 239, 0.85);
+        }
+
+        /* === CAT SECTION === */
+        .cats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .cat-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 18px 14px;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(244, 162, 97, 0.1);
+        }
+
+        .cat-emoji {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .cat-name {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: #f4a261;
+        }
+
+        .cat-desc {
+            font-size: 12px;
+            color: rgba(240, 230, 239, 0.6);
+            margin-top: 4px;
+        }
+
+        /* === DIVIDER === */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+
+        .divider.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .divider-line {
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, rgba(244, 162, 97, 0.4), transparent);
+        }
+
+        .divider-icon {
+            font-size: 20px;
+            animation: spin 8s linear infinite;
+        }
+
+        /* === FINAL MESSAGE === */
+        .final-message {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .final-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .final-message .big-heart {
+            font-size: 56px;
+            display: inline-block;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .final-message h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            color: #f4a261;
+            margin: 16px 0 12px;
+        }
+
+        .final-message p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(240, 230, 239, 0.8);
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            color: #e76f51;
+            animation: fadeSlideDown 1.5s ease-out;
+        }
+
+        /* === BUTTON === */
+        .surprise-btn {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #f4a261, #e76f51);
+            color: #1a1a2e;
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(244, 162, 97, 0.3);
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(244, 162, 97, 0.5);
+        }
+
+        .surprise-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* === CONFETTI === */
+        .confetti-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 200% center; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 360px) {
+            .hero h1 { font-size: 34px; }
+            .card { padding: 22px 18px; }
+            .cats-grid { grid-template-columns: 1fr; }
+        }
+
+        /* === SCROLL HINT === */
+        .scroll-hint {
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeSlideDown 2s ease-out 1s both;
+        }
+
+        .scroll-arrow {
+            display: inline-block;
+            font-size: 20px;
+            animation: bounceDown 2s ease-in-out infinite;
+            color: rgba(244, 162, 97, 0.5);
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); opacity: 0.5; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+
+        /* === STEPA HIGHLIGHT === */
+        .stepa-highlight {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(244, 162, 97, 0.15);
+            border-radius: 8px;
+            color: #f4a261;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="confetti-container" id="confetti"></div>
+
+    <div class="wrapper">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-flower">🌷</div>
+            <h1>С 8 Марта, Бабушка Тоня!</h1>
+            <p class="subtitle">Персональная открытка от внука</p>
+            <div class="date-badge">8 марта 2026</div>
+            <div class="scroll-hint">
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </section>
+
+        <!-- CARD 1 — MAIN -->
+        <div class="card" data-delay="0">
+            <div class="card-icon">☀️</div>
+            <h2>Ты — лучшая</h2>
+            <p>
+                Бабуль, серьёзно — ты самый важный человек. Ты всегда звонишь, всегда поддерживаешь, 
+                всегда находишь правильные слова. Не каждый так умеет, а ты просто берёшь и делаешь 
+                это каждый день. Я это ценю, даже если не всегда говорю вслух.
+            </p>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">✦</div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- CARD 2 — GRANDPA -->
+        <div class="card" data-delay="100">
+            <div class="card-icon">🎣</div>
+            <h2>Про деда</h2>
+            <p>
+                Дед — легенда. Рыбалка, праздники, его фирменные истории за столом — 
+                это всегда топ. А когда он по праздникам немного выпьет — мы все знаем, что будет весело. 
+                Классическая семейная комедия, каждый раз новый сезон 😄
+            </p>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">🐾</div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- CARD 3 — CATS -->
+        <div class="card" data-delay="200">
+            <div class="card-icon">🐱</div>
+            <h2>Кошачья банда</h2>
+            <p>
+                Нас объединяют не только звонки, но и целая армия котов. 
+                Да, они все кастрированные — ответственные хозяева, что тут скажешь. 
+                Зато спокойные и пушистые пацаны.
+            </p>
+
+            <div class="cats-grid">
+                <div class="cat-card">
+                    <div class="cat-emoji">😼</div>
+                    <div class="cat-name">Лексус</div>
+                    <div class="cat-desc">Мой кот. Премиум класс.</div>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-emoji">😸</div>
+                    <div class="cat-name">Стёпа</div>
+                    <div class="cat-desc">Бабушкин любимчик ❤️</div>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-emoji">😺</div>
+                    <div class="cat-name">Лёва</div>
+                    <div class="cat-desc">Бабушкин крутой парень</div>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-emoji">😻</div>
+                    <div class="cat-name">Бафик</div>
+                    <div class="cat-desc">Тоже крутой парень</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">✦</div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- CARD 4 — STEPA -->
+        <div class="card" data-delay="300">
+            <div class="card-icon">🚗</div>
+            <h2>Стёпа скоро приедет!</h2>
+            <p>
+                Скоро мы привезём тебе <span class="stepa-highlight">Стёпу</span> — может летом, 
+                а может и раньше. Так что готовь вкусняшки и мягкое одеялко — 
+                твой любимчик уже собирает чемодан.
+            </p>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">💐</div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- FINAL MESSAGE -->
+        <div class="final-message">
+            <div class="big-heart">💛</div>
+            <h2>Спасибо, что ты есть</h2>
+            <p>
+                Спасибо за каждый звонок, за каждый разговор, за поддержку. 
+                Ты делаешь мою жизнь лучше просто тем, что ты в ней есть. 
+                Желаю тебе здоровья, радости и чтобы всё всегда было хорошо.
+                <br><br>
+                С праздником, бабуль! 🌷
+            </p>
+            <button class="surprise-btn" onclick="launchConfetti()">
+                🎉 Нажми меня
+            </button>
+            <div class="signature">С любовью, твой внук ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // === PARTICLES ===
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['rgba(244,162,97,0.3)', 'rgba(231,111,81,0.25)', 'rgba(233,196,106,0.2)', 'rgba(255,255,255,0.1)'];
+
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                const size = Math.random() * 6 + 3;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.animationDuration = (Math.random() * 12 + 10) + 's';
+                p.style.animationDelay = (Math.random() * 15) + 's';
+                container.appendChild(p);
+            }
+        }
+
+        // === SCROLL REVEAL ===
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.card, .divider, .final-message');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, delay);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        // === CONFETTI ===
+        function launchConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#f4a261', '#e76f51', '#e9c46a', '#2a9d8f', '#ff6b6b', '#fff', '#a8dadc'];
+            const emojis = ['🌷', '✨', '💛', '🌸', '⭐', '🎉'];
+
+            for (let i = 0; i < 60; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                piece.style.animationDelay = (Math.random() * 0.8) + 's';
+
+                if (Math.random() > 0.4) {
+                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.width = (Math.random() * 8 + 5) + 'px';
+                    piece.style.height = (Math.random() * 8 + 5) + 'px';
+                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                } else {
+                    piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    piece.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                    piece.style.background = 'none';
+                }
+
+                container.appendChild(piece);
+            }
+
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 4000);
+        }
+
+        // === INIT ===
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
